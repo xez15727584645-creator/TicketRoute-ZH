@@ -34,8 +34,10 @@ LABELS = ("物流", "退款", "发票", "账号", "其他")
 
 
 def redact(text):
-    text = re.sub(r"1[3-9]\d(?:[ -]?\d){8}", "[手机]", text)
-    return re.sub(r"[\w.+-]+@[\w.-]+\.\w+", "[邮箱]", text)
+    # 常见英文邮箱紧邻中文时，保留两侧的工单正文。
+    text = re.sub(r"[A-Za-z0-9_.+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", "[邮箱]", text)
+    text = re.sub(r"[\w.+-]+@[\w.-]+\.\w+", "[邮箱]", text)
+    return re.sub(r"1[3-9]\d(?:[ -]?\d){8}", "[手机]", text)
 
 
 def classify(text):
